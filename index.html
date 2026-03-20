@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Triángulo - Cuadrante 1</title>
+    <!-- Metadatos básicos para una página simple -->
+     <!-- holii -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <!-- Sección de configuración: inputs para coordenadas y opciones de dibujo -->
+    <section id="configuracion">
+        <fieldset>
+            <legend>Coordenadas</legend>
+            <!-- Valores de los 3 vértices (solo positivos) -->
+            <label>x1: <input id="x1" type="number" min="0" value="0"></label>
+            <label>y1: <input id="y1" type="number" min="0" value="0"></label>
+            <label>x2: <input id="x2" type="number" min="0" value="0"></label>
+            <label>y2: <input id="y2" type="number" min="0" value="0"></label>
+            <label>x3: <input id="x3" type="number" min="0" value="0"></label>
+            <label>y3: <input id="y3" type="number" min="0" value="0"></label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Opciones de dibujo</legend>
+            <!-- Selección de algoritmo: DDA o Bresenham -->
+            <label>Algoritmo:
+                <select id="algoritmo">
+                    <option value="dda">DDA</option>
+                    <option value="bresenham">Bresenham</option>
+                </select>
+            </label>
+            <!-- Ajuste del grosor de la línea y visualización del valor -->
+            <label>Grosor de línea:
+                <input type="range" id="grosor" min="1" max="10" value="1" style="width: 180px;">
+                <span id="grosorValor">1</span>
+            </label>
+        </fieldset>
+
+        <!-- Botón que dispara la verificación y dibujo -->
+        <button id="btnComprobar" type="button">Comprobar</button>
+
+        <!-- Mensajes de resultado y valores ingresados -->
+        <p id="r" aria-live="polite"></p>
+        <p id="valores"></p>
+    </section>
+
+    <!-- Canvas donde se dibuja el triángulo y los ejes -->
+    <canvas id="canvas" width="600" height="600" style="border:1px solid black;"></canvas>
+
+    <!-- Se enlaza con el archivo js para comportamiento -->
+    <script src="script.js"></script>
+</body>
+</html>
